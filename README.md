@@ -1,10 +1,6 @@
 <h1 align="center">Hi there, I'm Haoze Wu 👋</h1>
 <h3 align="center">CS Sophomore | Aspiring Backend & AI Infrastructure Engineer</h3>
 
-<p align="center">
-  <a href="mailto:7254055@qq.com">
-    <img alt="Email" src="https://img.shields.io/badge/Email-D14836?style=for-the-badge&logo=gmail&logoColor=white" />
-</p>
 
 ---
 
