@@ -16,7 +16,7 @@ We developed **LatentCog** to help a vision-language model retain visual details
 | Text chain-of-thought + RL | 69.5% | 472 ms |
 | LatentCog | 70.8% | 338 ms |
 
-## Research projects
+## Research projects 
 
 ### Quantum autoencoders for molecular data
 
