@@ -2,37 +2,45 @@
 
 Computer Science undergraduate at **Wenzhou-Kean University** · Class of 2028
 
-I study what information models retain when they compress an input or shorten a reasoning process. My work spans visual reasoning, quantum machine learning, and medical imaging.
+I study what models remember when they compress information. My work spans visual reasoning, quantum machine learning, and medical imaging. Across these projects, I use prediction tasks to test which details survive compression.
 
-## Selected publication
+[LatentCog](https://github.com/zezewu/LatentCog) · [QM9 Quantum Autoencoder](https://github.com/zezewu/QM9-Quantum-Autoencoder) · [FundusVF-Predictor](https://github.com/zezewu/FundusVF-Predictor)
+
+## Published research
+
+### LatentCog · Visual reasoning in continuous latent space
 
 **[Perception-Grounded Latent Reasoning for Visual Abstract Problems](https://doi.org/10.1109/ISPML71546.2026.11782546)**  
 **Haoze Wu** and Yuzhen Ruan · Equal contribution · IEEE ISPML 2026, pp. 398–401
 
-We developed **LatentCog** to help a vision-language model retain visual details as it reasons in hidden states. A frozen linear probe tracked attributes such as object count and position. Across seven I-RAVEN configurations, removing probe supervision reduced accuracy from **70.8% to 66.8%**.
+Can a vision-language model solve a matrix puzzle without spelling out every reasoning step? We trained Qwen3.5-9B to reason in hidden states and used a frozen linear probe to check whether it retained visual details such as object count and position.
 
-| I-RAVEN method | Mean accuracy | Inference latency |
-|---|---:|---:|
-| Text chain-of-thought + RL | 69.5% | 472 ms |
-| LatentCog | 70.8% | 338 ms |
+| Method | I-RAVEN accuracy | Generated positions | Latency |
+|:---|---:|---:|---:|
+| Text chain-of-thought + RL | 69.5% | 58 | 472 ms |
+| Latent RL without probe | 66.8% | 12 | 329 ms |
+| **LatentCog** | **70.8%** | **12** | **338 ms** |
 
-## Research projects 
+At the same 12 generated positions, probe supervision improved mean accuracy by **4.0 percentage points** across seven puzzle configurations. Compared with text reasoning, LatentCog reduced latency by **28.4%** on a single A100 at batch size one.
 
-### Quantum autoencoders for molecular data
+[Prototype](https://github.com/zezewu/LatentCog) · [Published results](https://github.com/zezewu/LatentCog/tree/main/results) · [Implementation notes](https://github.com/zezewu/LatentCog/blob/main/docs/implementation.md)
 
-**Kean University** · Advisor: Prof. Kuan Huang · Manuscript in preparation
+## Ongoing research
 
-Can a smaller quantum circuit preserve the information needed to predict molecular properties? I compared five encoder designs on **20,000 QM9 molecules** and tested whether their latent features could predict energy gaps and dipole moments.
+### [QM9 Quantum Autoencoder](https://github.com/zezewu/QM9-Quantum-Autoencoder) · Molecular representation learning
 
-- **Circuit design.** Sparse30 retained all 30 rotation layers and halved the logical CX count across the encoder and decoder, from 420 to 210.
-- **Hardware.** I ran 1,800 measurement circuits on IBM Kingston for 40 molecules at 512 shots per circuit and repeated measurements on 30 of those molecules. Sparse30 averaged **564 native two-qubit gates** per measurement circuit, compared with **1,035** for Full30.
-- **Evaluation.** A fixed state that ignored the test molecule reached 0.835 mean reconstruction fidelity, close to Sparse30’s 0.834. On a separate 2,000-molecule holdout, exact Sparse30 features beat a constant predictor on both properties, but PCA with 12 components achieved lower errors.
+*Kean University · Advised by Prof. Kuan Huang · Manuscript in preparation*
 
-### [Visual field prediction from fundus images](https://github.com/zezewu/FundusVF-Predictor)
+Can a quantum autoencoder preserve the molecular information needed for prediction on real hardware? I compare reconstruction quality and compiled circuit costs, then evaluate the measured features against classical baselines. I also repeat measurements on IBM Quantum hardware to study how much predictions vary between runs.
 
-I built a hybrid CNN–Mamba model to predict visual field maps from retinal photographs and automated the comparison of prediction errors across experiments.
+The public preview includes a [two-qubit example](https://github.com/zezewu/QM9-Quantum-Autoencoder/blob/main/demo/compression.py) and a [worked derivation](https://github.com/zezewu/QM9-Quantum-Autoencoder/blob/main/docs/example.md). Both use synthetic states. This preview excludes the study code and results.
 
-## Tools
+### [FundusVF-Predictor](https://github.com/zezewu/FundusVF-Predictor) · Medical imaging
 
-**Research** · Python, PyTorch, Hugging Face Transformers, Qiskit, NumPy  
+Can a retinal photograph predict where a person has reduced visual sensitivity? I built a CNN–Mamba model that combines local retinal features with information from across the image to predict a visual field map. I automated PDF reports to compare prediction errors across experiments.
+
+## Tools I use
+
+**Modeling** · Python, PyTorch, Hugging Face Transformers, NumPy  
+**Quantum computing** · Qiskit, IBM Quantum  
 **Engineering** · Go, Java, SQL, FastAPI, Docker, Linux, Git
