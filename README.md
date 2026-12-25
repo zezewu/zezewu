@@ -6,7 +6,7 @@
 
 ### 👨‍💻 About Me
 
-I am a sophomore Computer Science student passionate about building scalable backend systems and robust infrastructure for AI applications. 
+I am a Junior Computer Science student passionate about building scalable backend systems and robust infrastructure for AI applications. 
 
 - 🔭 Currently focusing on **Backend Development, AI Infrastructure, and Data Engineering**.
 - 🌱 Diving deeper into **Go**, **Docker**, and **FastAPI**, while continually expanding my knowledge in **Operating Systems** and **Software Engineering**.
