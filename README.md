@@ -1,41 +1,38 @@
-<h1 align="center">Hi there, I'm Haoze Wu 👋</h1>
-<h3 align="center">CS Sophomore | Aspiring Backend & AI Infrastructure Engineer</h3>
+# Haoze Wu
 
+Computer Science undergraduate at **Wenzhou-Kean University** · Class of 2028
 
----
+I study what information models retain when they compress an input or shorten a reasoning process. My work spans visual reasoning, quantum machine learning, and medical imaging.
 
-### 👨‍💻 About Me
+## Selected publication
 
-I am a Junior Computer Science student passionate about building scalable backend systems and robust infrastructure for AI applications. 
+**[Perception-Grounded Latent Reasoning for Visual Abstract Problems](https://doi.org/10.1109/ISPML71546.2026.11782546)**  
+**Haoze Wu** and Yuzhen Ruan · Equal contribution · IEEE ISPML 2026, pp. 398–401
 
-- 🔭 Currently focusing on **Backend Development, AI Infrastructure, and Data Engineering**.
-- 🌱 Diving deeper into **Go**, **Docker**, and **FastAPI**, while continually expanding my knowledge in **Operating Systems** and **Software Engineering**.
-- 🧠 Deeply interested in Machine Learning and Computer Vision, actively exploring **PyTorch**.
-- 🏆 Bringing analytical and problem-solving skills from experiences like the **MCM/ICM** modeling competition.
-- 🎯 **Looking for a Backend Developer Internship** to contribute to real-world systems and empower AI developers.
+We developed **LatentCog** to help a vision-language model retain visual details as it reasons in hidden states. A frozen linear probe tracked attributes such as object count and position. Across seven I-RAVEN configurations, removing probe supervision reduced accuracy from **70.8% to 66.8%**.
 
----
+| I-RAVEN method | Mean accuracy | Inference latency |
+|---|---:|---:|
+| Text chain-of-thought + RL | 69.5% | 472 ms |
+| LatentCog | 70.8% | 338 ms |
 
-### 🛠️ Tech Stack
+## Research projects
 
-**Languages** ![Python](https://img.shields.io/badge/python-3670A0?style=for-the-badge&logo=python&logoColor=ffdd54)
-![Go](https://img.shields.io/badge/go-%2300ADD8.svg?style=for-the-badge&logo=go&logoColor=white)
-![Java](https://img.shields.io/badge/Java-%2300599C.svg?style=for-the-badge&logo=c%2B%2B&logoColor=white)
+### Quantum autoencoders for molecular data
 
-**Backend & Infrastructure** ![FastAPI](https://img.shields.io/badge/FastAPI-005571?style=for-the-badge&logo=fastapi)
-![Docker](https://img.shields.io/badge/docker-%230db7ed.svg?style=for-the-badge&logo=docker&logoColor=white)
-![Linux](https://img.shields.io/badge/Linux-FCC624?style=for-the-badge&logo=linux&logoColor=black)
+**Kean University** · Advisor: Prof. Kuan Huang · Manuscript in preparation
 
-**AI & Data** ![PyTorch](https://img.shields.io/badge/PyTorch-%23EE4C2C.svg?style=for-the-badge&logo=PyTorch&logoColor=white)
-![Pandas](https://img.shields.io/badge/pandas-%23150458.svg?style=for-the-badge&logo=pandas&logoColor=white)
+Can a smaller quantum circuit preserve the information needed to predict molecular properties? I compared five encoder designs on **20,000 QM9 molecules** and tested whether their latent features could predict energy gaps and dipole moments.
 
-**Tools** ![Git](https://img.shields.io/badge/git-%23F05033.svg?style=for-the-badge&logo=git&logoColor=white)
+- **Circuit design.** Sparse30 retained all 30 rotation layers and halved the logical CX count across the encoder and decoder, from 420 to 210.
+- **Hardware.** I ran 1,800 measurement circuits on IBM Kingston for 40 molecules at 512 shots per circuit and repeated measurements on 30 of those molecules. Sparse30 averaged **564 native two-qubit gates** per measurement circuit, compared with **1,035** for Full30.
+- **Evaluation.** A fixed state that ignored the test molecule reached 0.835 mean reconstruction fidelity, close to Sparse30’s 0.834. On a separate 2,000-molecule holdout, exact Sparse30 features beat a constant predictor on both properties, but PCA with 12 components achieved lower errors.
 
----
+### [Visual field prediction from fundus images](https://github.com/zezewu/FundusVF-Predictor)
 
-### 📊 GitHub Stats
+I built a hybrid CNN–Mamba model to predict visual field maps from retinal photographs and automated the comparison of prediction errors across experiments.
 
-<p align="center">
-  <img src="https://github-readme-stats.vercel.app/api?username=zezewu&show_icons=true&theme=transparent&hide_border=true&title_color=58A6FF&icon_color=58A6FF&text_color=C3D1D9" alt="zezewu's GitHub stats" width="48%" />
-  <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=zezewu&layout=compact&theme=transparent&hide_border=true&title_color=58A6FF&text_color=C3D1D9" alt="Top Languages" width="48%" />
-</p>
+## Tools
+
+**Research** · Python, PyTorch, Hugging Face Transformers, Qiskit, NumPy  
+**Engineering** · Go, Java, SQL, FastAPI, Docker, Linux, Git
